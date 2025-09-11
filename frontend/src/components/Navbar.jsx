@@ -1,5 +1,5 @@
 import logo from "../assets/logo.jpg";
-import search from "../assets/search.png";
+import search from "../assets/Search.png";
 import profile from "../assets/profile.png";
 import menu from "../assets/menu.jpg";
 import cart from "../assets/cart.jpg";
