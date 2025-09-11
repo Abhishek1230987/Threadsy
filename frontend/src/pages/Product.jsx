@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
 import star from '../assets/star.jpg';
 import star_dull from '../assets/star_dull.jpg';
-import RelatedProduct from '../components/RelatedPrdoduct';
+import RelatedProduct from '../components/RelatedPrdoduct.jsx';
 
 const Product = () => {
   const { productid } = useParams();
