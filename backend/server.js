@@ -17,7 +17,23 @@ connectDB();
 connectCloudinary();
 
 //Middleware
-app.use(cors());
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  "http://localhost:5173",
+  "http://localhost:5174",
+];
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
 app.use(express.json());
 
 // API endpoints
@@ -30,6 +46,10 @@ app.get("/", (req, res) => {
   res.send("API working...");
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+app.get("/health", (req, res) => {
+  res.status(200).send("OK");
+});
+
+app.listen(process.env.PORT || 4000, () => {
+  console.log("Server Started");
 });

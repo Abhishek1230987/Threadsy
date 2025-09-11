@@ -10,7 +10,10 @@ const Verify = () => {
   const [searchParams] = useSearchParams();
 
   const success = searchParams.get("success");
-  const orderId = searchParams.get("orderId");
+  const userId = searchParams.get("userId");
+  const items = searchParams.get("items");
+  const amount = searchParams.get("amount");
+  const address = searchParams.get("address");
 
   useEffect(() => {
     const verifyPayment = async () => {
@@ -19,7 +22,13 @@ const Verify = () => {
 
         const response = await axios.post(
           backendUrl + "/api/order/verifyStripe",
-          { success, orderId },
+          {
+            success,
+            userId,
+            items: items ? JSON.parse(decodeURIComponent(items)) : [],
+            amount: amount ? Number(amount) : 0,
+            address: address ? JSON.parse(decodeURIComponent(address)) : {},
+          },
           { headers: { token } }
         );
 

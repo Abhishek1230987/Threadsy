@@ -17,8 +17,9 @@ const Login = ({ setToken }) => {
       });
       if (response.data.success) {
         setToken(response.data.token);
+        localStorage.setItem("token", response.data.token); // Store admin token for future requests
       } else {
-        toast.error.response.data.message;
+        toast.error(response.data.message);
       }
     } catch (error) {
       console.error(error);
