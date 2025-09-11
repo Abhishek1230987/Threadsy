@@ -18,7 +18,8 @@ connectCloudinary();
 
 //Middleware
 const allowedOrigins = [
-  process.env.FRONTEND_URL,
+  process.env.FRONTEND_URL, // user frontend
+  process.env.ADMIN_URL, // admin panel
   "http://localhost:5173",
   "http://localhost:5174",
 ];
