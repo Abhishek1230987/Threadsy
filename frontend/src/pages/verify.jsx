@@ -45,7 +45,7 @@ const Verify = () => {
     };
 
     verifyPayment();
-  }, [token, success, orderId, backendUrl, navigate, setCartItems]);
+  }, [token, success, userId, items, amount, address, backendUrl, navigate, setCartItems]);
 
   return <div></div>;
 };

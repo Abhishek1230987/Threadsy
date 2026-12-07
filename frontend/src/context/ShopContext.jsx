@@ -17,7 +17,6 @@ const ShopContextProvider = (props) => {
   const [products, setProducts] = useState([]);
 
   const [token, setToken] = useState("");
-  const [isLoadingCart, setIsLoadingCart] = useState(false);
 
   const addToCart = async (itemId, size) => {
     let cartData = structuredClone(cartItems);
@@ -61,7 +60,9 @@ const ShopContextProvider = (props) => {
           if (cartItems[items][item] > 0) {
             totalCount += cartItems[items][item];
           }
-        } catch (error) {}
+        } catch (error) {
+          console.log(error);
+        }
       }
     }
     return totalCount;
@@ -90,7 +91,6 @@ const ShopContextProvider = (props) => {
     if (!token) return;
 
     try {
-      setIsLoadingCart(true);
       const response = await axios.post(
         backendUrl + "/api/cart/get",
         {},
@@ -106,8 +106,6 @@ const ShopContextProvider = (props) => {
     } catch (error) {
       console.log("Error getting cart:", error);
       toast.error("Failed to load cart. Please refresh the page.");
-    } finally {
-      setIsLoadingCart(false);
     }
   };
 

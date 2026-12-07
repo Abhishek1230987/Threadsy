@@ -13,7 +13,10 @@ const NewsletterBox = () => {
       <p className="text-gray-400 mt-3">
         Subscribe to get latest updates and Offers
       </p>
-      <form className="w-full sm:w-1/2 flex items-center gap-3 mx-auto my-6 border pl-3 mb-1">
+      <form
+        onSubmit={onSubmitDefault}
+        className="w-full sm:w-1/2 flex items-center gap-3 mx-auto my-6 border pl-3 mb-1"
+      >
         <input
           className="w-full sm:flex-1 outline-none"
           type="email"
