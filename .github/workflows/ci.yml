@@ -37,6 +37,12 @@ jobs:
         run: node --check server.js
         working-directory: backend
 
+      - name: Run backend health check
+        run: npm test
+        working-directory: backend
+        env:
+          STRIPE_SECRET_KEY: sk_test_dummy
+
       # Frontend
       - name: Install frontend dependencies
         run: npm ci
