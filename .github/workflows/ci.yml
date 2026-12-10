@@ -1,0 +1,70 @@
+name: Threadsy CI
+
+on:
+  push:
+    branches:
+      - feature/ci-cd-setup
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Install, Lint and Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+            admin/package-lock.json
+
+      # Backend
+      - name: Install backend dependencies
+        run: npm ci
+        working-directory: backend
+
+      - name: Validate backend JavaScript syntax
+        run: node --check server.js
+        working-directory: backend
+
+      - name: Run backend health check
+        run: npm test
+        working-directory: backend
+        env:
+          STRIPE_SECRET_KEY: sk_test_dummy
+
+      # Frontend
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: frontend
+
+      - name: Lint frontend
+        run: npm run lint
+        working-directory: frontend
+
+      - name: Build frontend
+        run: npm run build
+        working-directory: frontend
+
+      # Admin
+      - name: Install admin dependencies
+        run: npm ci
+        working-directory: admin
+
+      - name: Lint admin
+        run: npm run lint
+        working-directory: admin
+
+      - name: Build admin
+        run: npm run build
+        working-directory: admin

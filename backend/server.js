@@ -1,56 +1,27 @@
-import express from "express";
-import cors from "cors";
+
 import "dotenv/config";
+
 import connectDB from "./config/mongodb.js";
 import connectCloudinary from "./config/cloudinary.js";
-import userRouter from "./routes/userRoute.js";
-import productRouter from "./routes/productRoute.js";
-import cartRouter from "./routes/cartRoute.js";
-import orderRouter from "./routes/orderRoute.js";
-//App configuration
+import app from "./app.js";
+
+// App configuration
 const PORT = process.env.PORT || 5000;
-const app = express();
-//Database connection
-connectDB();
 
-//Cloudinary configuration
-connectCloudinary();
+// Database and Cloudinary configuration
+const startServer = async () => {
+  try {
+    await connectDB();
 
-//Middleware
-const allowedOrigins = [
-  process.env.FRONTEND_URL, // user frontend
-  process.env.ADMIN_URL, // admin panel
-  "http://localhost:5173",
-  "http://localhost:5174",
-];
-app.use(
-  cors({
-    origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
-    credentials: true,
-  })
-);
-app.use(express.json());
+    connectCloudinary();
 
-// API endpoints
-app.use("/api/user", userRouter);
-app.use("/api/products", productRouter);
-app.use("/api/cart", cartRouter);
-app.use("/api/order", orderRouter);
+    app.listen(PORT, () => {
+      console.log(`Server Started on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error);
+    process.exit(1);
+  }
+};
 
-app.get("/", (req, res) => {
-  res.send("API working...");
-});
-
-app.get("/health", (req, res) => {
-  res.status(200).send("OK");
-});
-
-app.listen(process.env.PORT || 4000, () => {
-  console.log("Server Started");
-});
+startServer();

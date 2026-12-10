@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { backendUrl, currency } from "../App.jsx";
+import { backendUrl, currency } from "../config.js";
 import { assets } from "../assets/assets";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";

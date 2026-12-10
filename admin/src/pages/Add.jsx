@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import upload_area from "../assets/upload_area.png";
 import axios from "axios";
-import { backendUrl } from "../App";
+import { backendUrl } from "../config";
 import { toast } from "react-toastify";
 
 const Add = () => {

@@ -94,7 +94,7 @@ const PlaceOrder = () => {
       }
 
       switch (method) {
-        case 'cod':
+        case 'cod': {
           const response = await axios.post(`${backendUrl}/api/order/place`, orderData, { headers: { token } });
           if (response.data.success) {
             setCartItems({});
@@ -103,7 +103,8 @@ const PlaceOrder = () => {
             toast.error(response.data.message);
           }
           break;
-        case 'stripe':
+        }
+        case 'stripe': {
           const stripeResponse = await axios.post(backendUrl + "/api/order/stripe", orderData, { headers: { token } });
           if (stripeResponse.data.success) {
             window.location.href = stripeResponse.data.session_url;
@@ -111,6 +112,7 @@ const PlaceOrder = () => {
             toast.error(stripeResponse.data.message);
           }
           break;
+        }
         case 'razorpay':
           toast.info('Razorpay payment integration coming soon!');
           break;

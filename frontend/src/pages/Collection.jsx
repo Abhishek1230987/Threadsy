@@ -1,4 +1,4 @@
-import React, { use, useState } from "react";
+import React, { useState } from "react";
 import { ShopContext } from "../context/ShopContext.jsx";
 import { useContext } from "react";
 import dropdown from "../assets/dropdown.png";
@@ -11,7 +11,7 @@ const Collection = () => {
   const [showFilter, setShowFilter] = React.useState(false);
 
   const [filterProducts, setFilterProducts] = useState([]);
-  const { product, search, showSearch } = useContext(ShopContext);
+  const { search, showSearch } = useContext(ShopContext);
 
   // filtering of category
   const [category, setCategory] = useState([]);
